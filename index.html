@@ -5525,6 +5525,7 @@ main{padding-top:9px;padding-bottom:30px}
               e3.preventDefault(); e3.stopPropagation();
               var g = document.getElementById('geobtn');
               if (g) g.click();
+              else if (typeof nsGeoRun === 'function') nsGeoRun(true);
             });
             crow2.appendChild(db);
           } else {
@@ -5537,6 +5538,7 @@ main{padding-top:9px;padding-bottom:30px}
                   e4.preventDefault(); e4.stopPropagation();
                   var g2 = document.getElementById('geobtn');
                   if (g2) g2.click();
+                  else if (typeof nsGeoRun === 'function') nsGeoRun(true);
                 });
               })(dlist[dj]);
             }
