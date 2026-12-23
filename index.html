@@ -713,6 +713,8 @@ body.lock{overflow:hidden}
 .facts dd .hnote{display:block;margin-top:2px;font-size:11.5px;color:var(--muted2)}
 .desc{margin:11px 0 0;font-size:13.2px;line-height:1.66;color:var(--ink2);word-break:keep-all}
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.badges:empty{display:none}
+.badge:empty{display:none}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:7px;background:#f2f4ef;color:var(--ink2);
   font-size:11.5px;font-weight:650;letter-spacing:-.01em}
 .badge svg{width:12px;height:12px}
@@ -2500,12 +2502,13 @@ function kidCard(k){
     ? `<span class="badge h3b">${svg('car')}차 ${k.min}분</span>`
     : `<span class="badge h2b">${svg('car')}차 ${k.min}분</span>`;
   const inbadge = k.indoor ? `<span class="badge live">실내·복합몰</span>` : '';
+  const ageBadge = (k.age || '').trim() ? `<span class="badge">${k.age}</span>` : '';
   return `<article class="card" data-cat="kids" data-g="${k.band}" style="--c:${META.kids.c};--tint:${META.kids.tint}">
     <div class="card-top">
       <span class="ico">${svg('kids')}</span>
       <div class="card-id"><h3>${k.n}</h3><span class="chip">${k.region}</span></div>
     </div>
-    <div class="badges">${band}<span class="badge">${k.age}</span><span class="badge">약 ${k.km}km</span>${inbadge}</div>
+    <div class="badges">${band}${ageBadge}<span class="badge">약 ${k.km}km</span>${inbadge}</div>
     ${(k.fee || k.hours) ? `<dl class="facts">
       ${k.fee ? `<div><dt>입장</dt><dd>${k.fee}</dd></div>` : ''}
       ${k.hours ? `<div><dt>운영</dt><dd>${k.hours}</dd></div>` : ''}
@@ -3753,11 +3756,11 @@ const NS_CITY = "32360";                          /* 철원군 TAGO cityCode —
 const NS_DEF_LABEL = '갈말읍(신철원) 중심(철원군청)';
 /* 주요 거점 칩 — 화면에는 알기 쉬운 이름을, 조회에는 TAGO 정류장 이름을 쓴다 */
 const NS_HUBS = [
-  { t:'동송터미널', ns:['동송시외버스공용터미널','동송터미널','동송역'] },
+  { t:'동송터미널', ns:['이평리(롯데리아)','이평리(정한약국 앞)','동송시장','동송시외버스공용터미널','동송터미널','동송역'] },
   { t:'신철원(군청)', ns:['신철원 공용버스터미널','철원군청','철원군청앞','신철원','신철원시장' ] },
-  { t:'철원역', ns:['철원역','철원역앞'] },
+  { t:'노동당사', ns:['노동당사','철원역','철원역앞'] },
   { t:'와수리', ns:['와수리','와수시장','김화'] },
-  { t:'철원읍', ns:['철원읍사무소','화지리','철원읍'] },
+  { t:'철원읍', ns:['화지7리(철원농협앞)','화지7리(철원농협 맞은편)','철원읍사무소','화지리','철원읍'] },
   { t:'고석정', ns:['고석정(정문)','고석정','고석정입구','고석정주차장' ] }
 ];
 /* ══ 🧭 정류장 방면 이름 — 같은 이름 정류장(양방향·인접 승강장) 구분 ═══════
